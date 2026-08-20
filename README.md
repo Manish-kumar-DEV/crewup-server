@@ -4,8 +4,9 @@ Platform backend for Crew Up — slice 1. Issues interview session codes in the
 exact wire format the Mac app already decodes (`SessionToken.swift`), accepts
 signed screening reports back, and serves the anti-cheat overlay blocklist.
 
-See `../ai-selector/DECISIONS.md` for why this exists and what it deliberately
-does *not* do yet (no self-serve org signup, no live proctor, no job board).
+See [`ai-selector`](https://github.com/Manish-kumar-DEV/crew-up)'s
+`DECISIONS.md` for why this exists and what it deliberately does *not* do yet
+(no self-serve org signup, no live proctor, no job board).
 
 ## Stack
 
