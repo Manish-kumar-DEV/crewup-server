@@ -87,14 +87,13 @@ suites, run separately, could not have caught.
   session lookup in `app/routers/reports.py` normalizes with `.lower()`.
   Found live, via `PlatformIntegrationTests`, not by either hermetic suite
   alone — regression test: `test_uppercase_session_id_still_resolves`.
-- **Blocklist fetch isn't wired into a live interview session.** The
-  endpoint exists and `OverlayProcessDetector` accepts an injected extra
-  blocklist, but nothing on the Mac app side fetches it yet —
-  `IntegrityMonitor`'s detector list is built once at `InterviewViewModel`
-  construction, before any session/network state is known. Wiring this needs
-  a small `IntegrityMonitor` API to swap a detector's config after `start()`,
-  deliberately deferred rather than rushed into a class ~50 other tests and
-  the whole app depend on.
+- **Blocklist fetch is now wired in** (2026-08-29, closed on the Mac app
+  side — see `ai-selector`'s `DECISIONS.md`). `IntegrityMonitor.detectors`
+  became `var`, with an `applyOverlayBlocklist(_:)` seam letting
+  `InterviewViewModel.prepareSession` fetch `GET /blocklist` and merge it in
+  once a session's `reportEndpoint` is known, well after construction. No
+  changes were needed on this side — the endpoint's existing shape already
+  matched.
 - **No re-upload / retry path.** A second upload attempt for a session that
   already has a report is rejected (409) rather than replacing it. Fine for
   slice 1 (one interview, one report); revisit if partial-upload failure
