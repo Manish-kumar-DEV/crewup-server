@@ -4,7 +4,7 @@ Platform backend for Crew Up — slice 1. Issues interview session codes in the
 exact wire format the Mac app already decodes (`SessionToken.swift`), accepts
 signed screening reports back, and serves the anti-cheat overlay blocklist.
 
-See [`ai-selector`](https://github.com/Manish-kumar-DEV/crew-up)'s
+See [`crew-up`](https://github.com/Manish-kumar-DEV/crew-up)'s
 `DECISIONS.md` for why this exists and what it deliberately does *not* do yet
 (no self-serve org signup, no live proctor, no job board).
 
@@ -59,8 +59,7 @@ PUBLIC_BASE_URL=http://127.0.0.1:8199 uv run uvicorn app.main:app --port 8199
 - `GET /reports`, `GET /reports/{id}` — auth required, org-scoped.
 - `GET /blocklist` — public. Overlay-tool bundle IDs / process names; the Mac
   app merges this into its hard-coded offline list when a session carries a
-  `reportEndpoint` (wiring for the live fetch itself is not yet done — see
-  Known gaps).
+  `reportEndpoint`.
 
 ## Testing
 
@@ -74,7 +73,7 @@ library, including a tampered-body and a wrong-key case), tenant isolation.
 
 A separate, real end-to-end round trip — the actual Swift `SessionToken`,
 `ReportSigner`, and `ReportUploader` against a live instance of this server —
-lives in `../ai-selector/Tests/CrewUpCoreTests/PlatformIntegrationTests.swift`.
+lives in `../crew-up/Tests/CrewUpCoreTests/PlatformIntegrationTests.swift`.
 It self-skips when no server is reachable; see that file's header to run it
 for real. It caught a real bug during development (below) that the two test
 suites, run separately, could not have caught.
@@ -88,7 +87,7 @@ suites, run separately, could not have caught.
   Found live, via `PlatformIntegrationTests`, not by either hermetic suite
   alone — regression test: `test_uppercase_session_id_still_resolves`.
 - **Blocklist fetch is now wired in** (2026-08-29, closed on the Mac app
-  side — see `ai-selector`'s `DECISIONS.md`). `IntegrityMonitor.detectors`
+  side — see `crew-up`'s `DECISIONS.md`). `IntegrityMonitor.detectors`
   became `var`, with an `applyOverlayBlocklist(_:)` seam letting
   `InterviewViewModel.prepareSession` fetch `GET /blocklist` and merge it in
   once a session's `reportEndpoint` is known, well after construction. No
